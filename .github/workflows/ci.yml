@@ -23,14 +23,14 @@ jobs:
         node: ['24', '26']
     name: ${{ matrix.os }} - Node ${{ matrix.node }} Test
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       name: Set up Node
       with:
         node-version: ${{ matrix.node }}
     - name: Enable Corepack
       run: npm install -g corepack --force && corepack enable
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v5
       name: Set up Node (Yarn Cache)
       with:
         node-version: ${{ matrix.node }}
@@ -49,8 +49,8 @@ jobs:
       contents: read
       id-token: write
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
       with:
         node-version: '24'
     - name: Enable Corepack
