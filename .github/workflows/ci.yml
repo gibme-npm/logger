@@ -28,6 +28,7 @@ jobs:
       name: Set up Node
       with:
         node-version: ${{ matrix.node }}
+        package-manager-cache: false
     - name: Enable Corepack
       run: npm install -g corepack --force && corepack enable
     - uses: actions/setup-node@v5
@@ -53,6 +54,7 @@ jobs:
     - uses: actions/setup-node@v5
       with:
         node-version: '24'
+        package-manager-cache: false
     - name: Enable Corepack
       run: npm install -g corepack --force && corepack enable
     - name: Update npm for OIDC support
