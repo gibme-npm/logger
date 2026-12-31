@@ -11,31 +11,32 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    # macOS-hosted runners frequently fail to allocate or are cancelled on the
+    # scheduled runs; keep them for coverage but do not let that flakiness fail
+    # the whole run. Real failures still surface on ubuntu and windows.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        node: ['22', '24']
+        node: ['24', '26']
     name: ${{ matrix.os }} - Node ${{ matrix.node }} Test
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
-      name: Set up Node (NPM Cache)
+      name: Set up Node
       with:
         node-version: ${{ matrix.node }}
-        cache: npm
-        cache-dependency-path: package-lock.json
-      if: hashFiles('package-lock.json') != ''
+    - name: Enable Corepack
+      run: npm install -g corepack && corepack enable
     - uses: actions/setup-node@v4
       name: Set up Node (Yarn Cache)
       with:
         node-version: ${{ matrix.node }}
         cache: yarn
-        cache-dependency-path: yarn.lock
-      if: hashFiles('yarn.lock') != ''
-    - name: Install Yarn
-      run: npm install -g yarn
     - name: Install Dependencies
-      run: yarn
+      run: yarn install --immutable
     - name: Execute Unit Tests
       if: matrix.os != 'windows-latest'
       run: yarn test
@@ -51,12 +52,12 @@ jobs:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version: '24'
+    - name: Enable Corepack
+      run: npm install -g corepack && corepack enable
     - name: Update npm for OIDC support
       run: npm install -g npm@latest
-    - name: Install Yarn
-      run: npm install -g yarn
     - name: Install Dependencies
-      run: yarn
+      run: yarn install --immutable
     - name: Publish to NPM
       run: npm publish --access public --provenance

@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         name: Set up Node
         with:
-          node-version: '22'
-      - name: Install Yarn
-        run: npm install -g yarn
+          node-version: '24'
+      - name: Enable Corepack
+        run: npm install -g corepack && corepack enable
       - name: Install Dependencies
-        run: yarn
+        run: yarn install --immutable
       - name: Build Documentation
         run: yarn build:docs
       - name: Push to Branch

@@ -1,6 +1,6 @@
 {
   "name": "@gibme/logger",
-  "version": "22.0.2",
+  "version": "24.0.0",
   "description": "A simple wrapper around the Winston logger",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -8,6 +8,7 @@
     "dist/*"
   ],
   "license": "MIT",
+  "packageManager": "yarn@4.18.0",
   "scripts": {
     "build": "yarn build:typescript",
     "build:docs": "./node_modules/.bin/typedoc",
@@ -30,7 +31,7 @@
   },
   "homepage": "https://gibme-npm.github.io/logger/",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "engineStrict": true,
   "author": {
@@ -38,24 +39,17 @@
     "email": "brandonlehmann@gmail.com"
   },
   "dependencies": {
-    "dotenv": "^17.4.0",
+    "dotenv": "^18.0.10",
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^25.5.2",
-    "@typescript-eslint/eslint-plugin": "^8.58.0",
-    "@typescript-eslint/parser": "^8.58.0",
+    "@types/node": "^24.0.0",
     "eslint": "^10.1.0",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-n": "^17.24.0",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^7.2.1",
     "globals": "^17.4.0",
     "tsx": "^4.21.0",
     "typedoc": "^0.28.18",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.79.0"
   }
 }
