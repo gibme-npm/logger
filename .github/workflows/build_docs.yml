@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '24'
       - name: Enable Corepack
-        run: npm install -g corepack && corepack enable
+        run: npm install -g corepack --force && corepack enable
       - name: Install Dependencies
         run: yarn install --immutable
       - name: Build Documentation
